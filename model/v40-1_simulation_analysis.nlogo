@@ -954,8 +954,6 @@ to export-results [sim-number final-ticks]
 end
 
 
-
-
 @#$#@#$#@
 GRAPHICS-WINDOW
 210
@@ -1174,89 +1172,237 @@ auto-run-scenario
 @#$#@#$#@
 ## WHAT IS IT?
 
-Ce code NetLogo simule la diffusion d'un comportement de consommation rationnelle de l'eau dans un réseau social basé sur le modèle du petit monde. Les agents, définis par des attributs sociodémographiques et des niveaux de consommation d'eau, interagissent selon un principe d'homophilie. La simulation évalue l'adoption du comportement en fonction des interactions sociales, des centralités des agents et d'interventions de campagnes (générales ou ciblées). Elle intègre des métriques réseau, des dynamiques d'adoption et exporte les résultats pour analyse.
+This NetLogo model simulates the diffusion of water conservation behavior within an empirical social network representing residents of the Federal District of Brazil.
+
+Agents are characterized by sociodemographic attributes, residential location, water consumption patterns, and behavioral traits that influence their susceptibility to adopting water-saving practices. Social interactions are shaped by homophily, meaning that individuals with similar characteristics are more likely to influence one another.
+
+The model evaluates how water conservation behavior spreads through social influence under three intervention scenarios: no campaign, general campaign, and targeted campaign. Campaign strategies rely on network centrality measures to identify influential individuals and assess their role in accelerating behavioral diffusion.
+
+During the simulation, agents interact with their neighbors, update their water consumption behavior, and may reconfigure social connections through homophily-based rewiring. The model computes network metrics, monitors adoption dynamics, and exports simulation outputs for external statistical analysis.
 
 ## HOW IT WORKS
 
-Le modèle commence par charger les données des agents et des liens à partir de fichiers CSV. Les agents sont créés avec des caractéristiques sociodémographiques (âge, revenu, éducation, type de logement) et un niveau initial de consommation d'eau. Une fois la structure du réseau générée, les connexions entre agents sont établies en fonction du principe d'homophilie, où des agents ayant des caractéristiques similaires ont une probabilité plus élevée d’être connectés.
+The model begins by loading agent attributes and social connections from CSV files. Agents are initialized with sociodemographic characteristics, including age, income, education level, housing type, Administrative Region, and household water consumption. Each agent is also assigned behavioral parameters representing resistance to change and communication selectivity.
 
-Pendant la simulation, les agents interagissent avec leurs voisins dans le réseau et peuvent adopter le comportement de consommation rationnelle de l'eau en fonction de trois facteurs :
+The simulation operates on an empirical social network derived from real-world data from the Federal District of Brazil. Social ties are weighted to represent the strength of interpersonal influence, and network centrality measures—including degree, closeness, betweenness, and eigenvector centrality—are calculated to identify influential individuals within the network.
 
-Homophilie – Plus un agent est similaire à ses voisins, plus il est susceptible d’être influencé.
-Influence sociale – L’adoption est favorisée si un grand nombre de voisins ont déjà adopté le comportement.
-Résistance individuelle – Chaque agent a un seuil de changement qui détermine sa réceptivité aux influences extérieures.
-Le modèle intègre également des campagnes de sensibilisation pouvant être générales (touchant aléatoirement des agents) ou ciblées (prenant en compte les centralités des agents pour maximiser l’impact).
+At each simulation step, agents interact with neighboring agents and evaluate whether to adopt a rational water consumption behavior. The adoption process is driven by three complementary mechanisms:
 
-Au fil des itérations, la consommation d’eau évolue, et plusieurs indicateurs sont calculés : taux d’adoption, centralités, robustesse du réseau et efficacité des interventions. La simulation s’arrête lorsque tous les agents ont adopté le comportement ou après 100 itérations. Enfin, les résultats sont exportés sous forme de fichiers CSV pour analyse externe.
+* **Homophily** – Agents are more likely to interact with socially similar individuals, based on age, income, education, housing type, Administrative Region, and water consumption characteristics.
+* **Social Influence** – Adoption becomes more likely as the proportion and cumulative influence of adopting neighbors increase.
+* **Individual Resistance** – Each agent possesses a change threshold that determines its susceptibility to behavioral change.
+
+Behavioral adoption is represented through a logistic decision function that combines social influence and individual resistance. This mechanism is inspired by theories of complex contagion, where repeated exposure to adopting peers increases the likelihood of behavioral change.
+
+Three intervention scenarios can be simulated:
+
+* **No Campaign** – Behavioral change emerges exclusively through endogenous social interactions.
+* **General Campaign** – Highly central agents throughout the network are activated at the beginning of the simulation to accelerate diffusion.
+* **Targeted Campaign** – Highly central agents located in five strategically selected Administrative Regions are activated to maximize regional and network-wide influence.
+
+Agents that adopt the behavior progressively reduce their water consumption toward a predefined sustainable threshold. In parallel, the network evolves through a homophily-based rewiring mechanism, allowing agents to replace existing social ties with more socially similar contacts.
+
+Throughout the simulation, the model records adoption dynamics, water consumption patterns, regional diffusion processes, and centrality-based effects. The simulation ends when either all agents have adopted the behavior or a maximum of 100 ticks is reached. Results are automatically exported as CSV files for external statistical and network analysis. 
 
 ## HOW TO USE IT
 
+### 1. Select a Scenario
 
-### **1. Installation et Configuration**  
-→ Charger les fichiers CSV (agents, liens)  
-→ Configurer les paramètres initiaux (taille du réseau, règles d’interaction)  
+Use the **auto-run-scenario** chooser to select one of the available intervention strategies:
 
-### **2. Aperçu de l’Interface**  
-→ Ajuster les paramètres (**curseurs et interrupteurs**)  
-→ Contrôler la simulation (**boutons : démarrer**)  
+* **no-campaign** – behavioral diffusion occurs only through social interactions.
+* **general-campaign** – influential agents throughout the network receive the intervention.
+* **targeted-campaign** – influential agents located in selected Administrative Regions receive the intervention.
 
-### **3. Exécution du Modèle**  
-→ Lancer la simulation  
-→ Observer l’évolution du réseau et les statistiques en temps réel  
+### 2. Define the Number of Simulations
 
-### **4. Analyse des Résultats**  
-→ Suivre les métriques (taux d’adoption, structure du réseau)  
-→ Exporter les données pour analyse externe  
+Use the **num-simulations** slider to specify how many independent simulation runs will be executed.
+
+* A value of **1** runs a single simulation.
+* Values greater than **1** automatically execute multiple replications and export the results of each run.
+
+### 3. Initialize the Model
+
+Click the **setup** button.
+
+During initialization, the model:
+
+* Loads agent and network data from the input CSV files.
+* Creates the social network.
+* Calculates network centrality measures.
+* Selects the initial adopters.
+* Applies the selected campaign configuration.
+* Displays the network in the main view.
+
+### 4. Run the Simulation
+
+Click the **go** button.
+
+During execution:
+
+* Agents interact with their neighbors.
+* Behavioral adoption spreads through the network.
+* Water consumption is progressively reduced among adopters.
+* Social connections may be rewired according to homophily.
+* Network and adoption statistics are continuously updated.
+
+### 5. Monitor the Outputs
+
+The interface displays several indicators:
+
+* **Network View** – visual representation of agents and social connections.
+* **Total Water Consumption** – evolution of aggregate water consumption.
+* **Adoption Rate** – percentage of agents that have adopted the behavior.
+* **Behavior** – proportion of adopters and non-adopters over time.
+* **Adoption by Region** – adoption rates for each Administrative Region.
+* **Adoption by Centrality** – adoption rates according to centrality groups.
+
+The list displayed beside the plots identifies the 33 Administrative Regions represented in the model.
+
+### 6. End of Simulation
+
+The simulation automatically stops when:
+
+* All agents have adopted the behavior, or
+* 100 ticks have been reached.
+
+Results are automatically exported as CSV files containing agent attributes, adoption outcomes, water consumption indicators, campaign participation, and network centrality measures.
 
 
 
 ## THINGS TO NOTICE
- 
 
-→ **Évolution de l’adoption** : Suivez comment le comportement se propage dans le réseau.  
-→ **Rôle des agents centraux** : Identifiez les agents les plus influents selon leur centralité.  
-→ **Impact de l’homophilie** : Observez comment la similarité entre agents affecte l’adoption.  
-→ **Effet des campagnes** : Comparez l’efficacité des campagnes générales et ciblées.  
-→ **Changements de consommation** : Analysez la réduction progressive de la consommation d’eau.  
-→ **Dynamique du réseau** : Surveillez la réorganisation des connexions et les évolutions de structure.  
+* **Adoption Dynamics** – Observe how the proportion of adopters evolves over time and how quickly the population converges toward widespread behavioral adoption.
+
+* **Role of Central Agents** – Compare adoption rates among agents with different levels of network centrality and examine how influential individuals contribute to the diffusion process.
+
+* **Effects of Homophily** – Observe how similarities in sociodemographic characteristics influence social interactions, network evolution, and behavioral adoption.
+
+* **Campaign Performance** – Compare the speed and extent of diffusion under different intervention strategies and assess how campaign design affects collective outcomes.
+
+* **Water Consumption Reduction** – Monitor how behavioral adoption translates into changes in individual and aggregate water consumption.
+
+* **Regional Diffusion Patterns** – Examine differences in adoption dynamics across Administrative Regions and identify potential spillover effects beyond initially targeted areas.
+
+* **Network Evolution** – Observe how homophily-based rewiring modifies the network structure over time and influences diffusion pathways.
+
+* **Cascade Effects** – Pay attention to whether early adoption among highly connected agents triggers broader diffusion among less central and peripheral agents.
+
+* **Emergent Behavior** – Notice that large-scale adoption patterns are not explicitly programmed but emerge from local interactions between agents.  
 
 
 ## THINGS TO TRY
 
 
-→ **Modifier la structure du réseau** : Ajustez la densité des liens et la probabilité de reconnexion.  
-→ **Expérimenter avec l’homophilie** : Changez les poids des critères de similarité et observez l’impact.  
-→ **Tester différentes campagnes** : Comparez les effets des interventions générales et ciblées.  
-→ **Analyser l’influence des agents centraux** : Ciblez les agents avec des centralités élevées.  
-→ **Observer l’effet du seuil de changement** : Modifiez la résistance à l’adoption pour voir comment elle influence la diffusion.  
-→ **Exporter et analyser les données** : Utilisez **R** ou **Gephi** pour approfondir l’étude des dynamiques du réseau.  
+* **Increase resistance to change** – Modify the mean value of the change threshold and observe how behavioral diffusion slows down or accelerates.
+
+* **Modify communication bias** – Explore how greater or lower selectivity in social interactions affects the speed and reach of diffusion.
+
+* **Change the rewiring probability** – Evaluate how different levels of network adaptation influence adoption dynamics and network structure.
+
+* **Analyze regional effects** – Compare adoption patterns across Administrative Regions and investigate whether some regions consistently adopt earlier than others.
+
+* **Examine centrality effects** – Compare adoption among highly central and peripheral agents to assess the role of influential individuals in the diffusion process.
+
+* **Run multiple replications** – Increase the number of simulations and compare the variability of outcomes across independent runs.
+
+* **Export and analyze the results** – Use R, Python, or Gephi to investigate diffusion pathways, adoption timing, and network characteristics in greater detail. 
+ 
 
 ## EXTENDING THE MODEL
 
-→ **Ajouter des dynamiques sociales** : Intégrer de nouvelles interactions comme la pression sociale ou les groupes d’influence.    
-→ **Améliorer la modélisation des agents** : Introduire des profils comportementaux plus complexes influençant la prise de décision.  
-→ **Tester d’autres stratégies de diffusion** : Expérimenter avec des campagnes basées sur des techniques de marketing viral.  
+* **Incorporate psychological factors** – Introduce attitudes, environmental awareness, perceived social norms, or risk perception as additional determinants of adoption.
+
+* **Model heterogeneous campaign messages** – Allow campaign effectiveness to vary according to message framing, communication channels, or audience characteristics.
+
+* **Introduce dynamic water scarcity conditions** – Simulate drought periods, supply restrictions, or seasonal variations that influence individual behavior.
+
+* **Integrate policy scenarios** – Combine awareness campaigns with economic incentives, pricing policies, water restrictions, or technological adoption measures. 
   
 
 ## NETLOGO FEATURES
- 
-→ **Gestion des réseaux** : Utilise l'extension **nw** pour analyser la structure du réseau et calculer les centralités.  
-→ **Personnalisation visuelle** : Représente graphiquement les agents et les liens avec des couleurs et des tailles dynamiques.  
-→ **Manipulation des données** : Importe et exporte des fichiers **CSV** pour l’intégration avec d’autres outils d’analyse.  
-→ **Simulations interactives** : Permet de modifier les paramètres en temps réel pour tester différents scénarios.  
-→ **Automatisation des expériences** : Possibilité d'exécuter plusieurs simulations avec des configurations variées pour comparer les résultats.  
+
+This model makes use of several NetLogo extensions and capabilities:
+
+* **Network Analysis (`nw`)** – Calculates degree, closeness, betweenness, and eigenvector centrality measures and supports network-based analyses.
+
+* **CSV Data Integration (`csv`)** – Imports empirical agent and network data and exports simulation results for external analysis.
+
+* **Data Structures (`table`)** – Uses hash tables to efficiently manage agent identifiers and network connections.
+
+* **Dynamic Network Rewiring** – Simulates the evolution of social connections through homophily-based link reorganization.
+
+* **Interactive Visualization** – Displays agents and social ties using dynamic colors and sizes that reflect behavioral states and network characteristics.
+
+* **Batch Experiments** – Supports multiple simulation replications through automated execution and result export.
+
+* **Real-Time Monitoring** – Provides live visualization of adoption dynamics, regional diffusion patterns, centrality effects, and water consumption indicators.  
 
 
 ## RELATED MODELS
- 
-→ **Propagation des rumeurs** : Études des dynamiques de transmission d’informations dans un réseau social.  
-→ **Modèles épidémiologiques** : Simulation de la propagation de maladies, partageant des principes avec la diffusion comportementale.  
-→ **Segmentation basée sur l’homophilie** : Analyse de la formation de groupes sociaux en fonction des similarités entre agents.  
 
+This model is related to several classes of agent-based and network diffusion models, including:
 
+* **Diffusion of Innovations Models** – Simulations that examine how new behaviors, practices, or technologies spread through social systems.
+
+* **Complex Contagion Models** – Models in which behavioral adoption depends on social reinforcement from multiple contacts rather than single exposures.
+
+* **Epidemiological Network Models** – Disease transmission models that share similar diffusion mechanisms but focus on biological contagion rather than behavioral change.
+
+* **Homophily-Based Network Models** – Models that explore how similarity influences social interactions, network formation, and information diffusion.
+
+* **Small-World Network Models** – Simulations inspired by Watts and Strogatz's framework, emphasizing local clustering and short path lengths.
+
+* **Environmental Behavior Models** – Agent-based models designed to study the adoption of sustainable and pro-environmental behaviors.  
 
 ## CREDITS AND REFERENCES
-- Articles académiques sur la diffusion de l’information et l’analyse des réseaux sociaux.  
+
+This model was developed as part of doctoral research conducted at the Université de Montréal.
+
+### Theoretical and Methodological Foundations
+
+The model integrates concepts from:
+
+* Agent-Based Modeling (Epstein & Axtell, 1996)
+* Diffusion of Innovations (Rogers, 2003)
+* Theory of Planned Behavior (Ajzen, 1991)
+* Complex Contagion (Centola, 2010; 2018)
+* Small-World Networks (Watts & Strogatz, 1998)
+* Homophily Theory (McPherson, Smith-Lovin & Cook, 2001)
+* Social Network Analysis (Easley & Kleinberg, 2010)
+
+### Models That Inspired This Work
+
+The design of this model was partially inspired by:
+
+Araujo, E., Ferro, M., & Silva, G. (2020).
+
+*Disconnecting for the Good: A Network-Oriented Model for Social Contagion of Opinions and Social Network Interventions to Increase Adherence to Social Distancing.*
+
+The model provided important conceptual inspiration regarding:
+
+* Opinion and behavior diffusion through social networks;
+* Homophily-based social influence mechanisms;
+* Network-oriented intervention strategies;
+* The use of centrality measures to identify influential agents;
+* Evaluation of targeted diffusion campaigns in complex social networks.
+
+### Main Data Sources
+
+* ADASA – Water consumption data from the Federal District of Brazil.
+* PDAD/CODEPLAN – Sociodemographic data used to characterize the agent population.
+
+### Authors
+
+Andrea Lousada  
+Laboratory of Environmental Geosimulation (LEDGE)  
+Department of Geography  
+Université de Montréal
+
+Liliana Perez  
+Laboratory of Environmental Geosimulation (LEDGE)  
+Department of Geography  
+Université de Montréal
 @#$#@#$#@
 default
 true
