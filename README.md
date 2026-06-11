@@ -8,9 +8,9 @@ The model was designed to evaluate how social influence, homophily, network topo
 
 The simulation compares three intervention strategies:
 
-* No Campaign
-* General Campaign
-* Targeted Campaign
+* No Campaign : Baseline scenario in which no awareness campaign is implemented and behavioral change occurs only through social interactions among agents.
+* General Campaign: Broad awareness campaign that activates a distributed set of agents across the network, aiming to stimulate widespread diffusion of water-saving behaviors.
+* Targeted Campaign: Focused awareness campaign that activates strategically selected agents in the most interconnected and high-consumption regions to maximize diffusion efficiency through key network positions.
 
 The model is documented according to the ODD (Overview, Design Concepts, Details) and ODD+D protocols.
 
